@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santhosh Kumar — Character &amp; Personality</title>
+
+  <!-- Only external resource: Google Fonts (graceful sans-serif fallback if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link id="baseFonts" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <div id="customFontsHost" style="display:none;"></div>
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & CSS VARIABLES (60fps Live Updates)
+       ========================================================================== */
+    :root {
+      --bg: #060606;
+      --surface: #0e0e11;
+      --surface-rgb: 14, 14, 17;
+      --accent: #ff2e1a;
+      --accent-2: #ff6a1a;
+      --accent-rgb: 255, 46, 26;
+      --accent-2-rgb: 255, 106, 26;
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --glow: 0.55;
+
+      --font-head: 'Barlow Condensed', Impact, 'Arial Narrow', sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --ui-scale: 1;
+      --sz-hero: 96px;
+      --sz-sec: 54px;
+      --sz-body: 15px;
+      --head-track: -0.01em;
+      --head-lh: 0.94;
+      --head-case: uppercase;
+
+      --hero-w: 360px;
+      --hero-h: 450px;
+      --hero-rad: 24px;
+      --about-w: 330px;
+      --about-h: 400px;
+      --about-rad: 24px;
+
+      --card-pad: 24px;
+      --card-rad: 18px;
+      --sec-pad: 84px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb), 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 88% 35%, rgba(var(--accent-2-rgb), 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 12% 72%, rgba(var(--accent-rgb), 0.08) 0%, transparent 45%);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: calc(var(--sz-body) * var(--ui-scale));
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    img { max-width: 100%; display: block; }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb), 0.55); border-radius: 999px; }
+
+    /* Ember Sparks Canvas */
+    #emberCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Typography Helpers */
+    .f-head {
+      font-family: var(--font-head);
+      font-weight: 800;
+      letter-spacing: var(--head-track);
+      line-height: var(--head-lh);
+      text-transform: var(--head-case);
+    }
+    .dot {
+      color: var(--accent);
+      text-shadow: 0 0 18px rgba(var(--accent-rgb), 0.9), 0 0 36px rgba(var(--accent-2-rgb), 0.5);
+    }
+    .accent {
+      color: var(--accent);
+      text-shadow: 0 0 16px rgba(var(--accent-rgb), calc(var(--glow) * 0.8));
+    }
+    .muted { color: var(--muted); }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 32px);
+      position: relative;
+      z-index: 2;
+    }
+    .section {
+      position: relative;
+      padding: var(--sec-pad) 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle, rgba(var(--accent-rgb), calc(var(--glow) * 0.42)) 0%, rgba(var(--accent-2-rgb), calc(var(--glow) * 0.16)) 50%, transparent 72%);
+    }
+
+    /* Glass Card */
+    .glass {
+      position: relative;
+      background: rgba(var(--surface-rgb), 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--card-rad);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .glass:hover {
+      border-color: rgba(var(--accent-rgb), 0.55);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), 0 0 26px rgba(var(--accent-rgb), calc(var(--glow) * 0.42));
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      box-shadow: 0 0 24px rgba(var(--accent-rgb), calc(var(--glow) * 0.88)), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 0 34px rgba(var(--accent-rgb), 0.95), 0 8px 22px rgba(0, 0, 0, 0.5);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--accent-rgb), 0.45);
+      background: rgba(var(--surface-rgb), 0.6);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      transition: all 0.2s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(var(--accent-rgb), 0.14);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      height: 68px;
+      background: rgba(6, 6, 6, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .nav-brand {
+      font-size: calc(26px * var(--ui-scale));
+      color: #fff;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: #fff; }
+    @media (min-width: 820px) { .nav-links { display: flex; } }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-cust {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.15);
+      border: 1px solid rgba(var(--accent-rgb), 0.55);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all 0.2s ease;
+    }
+    .nav-cust:hover { background: var(--accent); box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.65); }
+    .mob-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    @media (min-width: 820px) { .mob-toggle { display: none; } }
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 24px 20px;
+      background: rgba(10, 10, 12, 0.97);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    .mobile-drawer a:hover { color: #fff; }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 102px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 38px;
+      align-items: center;
+    }
+    @media (min-width: 920px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: 36px; }
+    }
+    .hero-text { text-align: center; }
+    @media (min-width: 920px) { .hero-text { text-align: left; } }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 18px;
+    }
+    .pulse-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .hero-name {
+      font-size: calc(clamp(46px, 12vw, var(--sz-hero)) * var(--ui-scale));
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .hero-name span { display: block; }
+    .hero-tag {
+      font-size: calc(clamp(16px, 4vw, 20px) * var(--ui-scale));
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .hero-intro {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 26px;
+      line-height: 1.65;
+    }
+    @media (min-width: 920px) { .hero-intro { margin: 0 0 26px; } }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    @media (min-width: 920px) { .hero-btns { justify-content: flex-start; } }
+
+    .portrait-wrap { display: flex; justify-content: center; }
+    .portrait-frame {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(var(--accent-rgb), 0.42);
+      background: #0a0304;
+      box-shadow: 0 0 54px rgba(var(--accent-rgb), calc(var(--glow) * 0.65)), inset 0 0 36px rgba(var(--accent-rgb), 0.15);
+      max-width: 100%;
+    }
+    .hero-frame { width: min(100%, var(--hero-w)); height: var(--hero-h); border-radius: var(--hero-rad); }
+    .about-frame { width: min(100%, var(--about-w)); height: var(--about-h); border-radius: var(--about-rad); }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+    @keyframes visorGlow {
+      0%, 100% { opacity: 0.9; filter: drop-shadow(0 0 10px var(--accent)) drop-shadow(0 0 24px var(--accent-2)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 20px var(--accent)) drop-shadow(0 0 42px var(--accent-2)); }
+    }
+    .visor-anim { animation: visorGlow 2.8s ease-in-out infinite; }
+
+    /* Section Headings */
+    .sec-head { text-align: center; margin-bottom: 40px; }
+    .sec-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-size: calc(clamp(34px, 7.6vw, var(--sz-sec)) * var(--ui-scale));
+      color: #fff;
+    }
+    .sec-sub {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 10px auto 0;
+    }
+
+    /* ==========================================================================
+       STATS BAR
+       ========================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (min-width: 860px) { .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .stat-tile {
+      padding: 22px 16px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .stat-top-line {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .stat-num { font-size: calc(clamp(30px, 6vw, 44px) * var(--ui-scale)); color: #fff; }
+    .stat-lbl {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ==========================================================================
+       WHO I AM
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover { color: #fff; border-color: rgba(var(--accent-rgb), 0.5); }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.55);
+    }
+    .traits-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 640px) { .traits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .traits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .trait-card {
+      padding: var(--card-pad);
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+    }
+    .trait-card:hover { transform: translateY(-4px); }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.42);
+      color: var(--accent);
+    }
+    .card-h { font-size: calc(25px * var(--ui-scale)); color: #fff; margin: 12px 0 6px; }
+    .trait-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       ABOUT SANTHOSH
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (min-width: 920px) { .about-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr); } }
+    .about-box {
+      padding: clamp(22px, 4vw, 34px);
+      border-color: rgba(var(--accent-rgb), 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .quote-box {
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      background: rgba(var(--accent-rgb), 0.08);
+      border-radius: 0 12px 12px 0;
+    }
+    .pills-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ==========================================================================
+       MY CODE (ACCORDION)
+       ========================================================================== */
+    .code-wrap { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .code-item { padding: 18px 22px; }
+    .code-trigger {
+      width: 100%;
+      background: none;
+      border: 0;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+    }
+    .code-left { display: flex; align-items: center; gap: 14px; }
+    .code-num {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.42);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .code-plus {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(var(--accent-rgb), 0.4);
+      color: var(--accent);
+      font-size: 20px;
+      line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .code-item.open .code-plus { transform: rotate(45deg); }
+    .code-panel {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s ease, opacity 0.25s ease;
+    }
+    .code-item.open .code-panel { max-height: 220px; opacity: 1; }
+    .code-panel-inner {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       PERSONALITY BARS
+       ========================================================================== */
+    .meters-grid {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 720px) { .meters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .meter-box { padding: 20px 22px; }
+    .meter-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .meter-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .meter-fill {
+      height: 100%;
+      width: var(--target-w, 0%);
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.7);
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       WHAT FUELS ME
+       ========================================================================== */
+    .fuel-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+    .fuel-tile {
+      width: 152px;
+      padding: 22px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .fuel-tile:hover { transform: translateY(-4px); }
+    .fuel-svg-box {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.42);
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fuel-title { font-size: 20px; color: #fff; }
+    .fuel-sub { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    /* ==========================================================================
+       CONNECT SECTION
+       ========================================================================== */
+    .connect-box {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(22px, 4vw, 36px);
+      border-color: rgba(var(--accent-rgb), 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .email-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    @media (min-width: 600px) { .email-bar { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .email-txt { font-weight: 700; color: #fff; word-break: break-all; }
+    .form-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 600px) { .form-2 { grid-template-columns: 1fr 1fr; } }
+    .lbl { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 5px; }
+    .inp {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 11px 13px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+    .inp:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.25); }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 30px 0 96px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    @media (min-width: 768px) { footer { padding-bottom: 42px; } }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 10020;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      max-width: 520px;
+      width: 100%;
+      padding: 28px;
+      border-color: rgba(var(--accent-rgb), 0.5);
+    }
+    .modal-x {
+      position: absolute;
+      top: 14px; right: 14px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 18px;
+    }
+
+    /* ==========================================================================
+       FLOATING BOTTOM-RIGHT QUICK BAR (COMPACT & MOBILE SAFE)
+       ========================================================================== */
+    .quick-bar {
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      z-index: 9990;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 5px;
+      max-width: calc(100vw - 24px);
+    }
+    .qb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(12, 12, 15, 0.92);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.72);
+      transition: all 0.18s ease;
+    }
+    .qb-btn:hover { border-color: var(--accent); }
+    .qb-btn.active { background: rgba(var(--accent-rgb), 0.3); border-color: var(--accent); }
+    .qb-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qb-main {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: rgba(255, 255, 255, 0.28);
+      text-transform: uppercase;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.8), 0 0 18px rgba(var(--accent-rgb), 0.6);
+    }
+
+    /* Tap-to-Edit & Inline Formatting Bar */
+    body.tap-edit [data-edit] {
+      outline: 1.5px dashed rgba(var(--accent-rgb), 0.8);
+      outline-offset: 3px;
+      border-radius: 4px;
+      cursor: text;
+    }
+    .fmt-bar {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9996;
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: rgba(12, 12, 16, 0.96);
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 18px rgba(var(--accent-rgb), 0.4);
+      max-width: 94vw;
+    }
+    .fmt-bar.open { display: flex; }
+
+    /* Drag-to-Resize Corner Handle */
+    .resize-handle {
+      display: none;
+      position: absolute;
+      bottom: 8px; right: 8px;
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      align-items: center;
+      justify-content: center;
+      cursor: nwse-resize;
+      z-index: 25;
+      touch-action: none;
+      user-select: none;
+      box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.9);
+    }
+    body.drag-resize .resize-handle { display: flex; }
+    body.drag-resize .portrait-frame { outline: 2px dashed rgba(var(--accent-rgb), 0.85); outline-offset: 2px; }
+    #dragTip {
+      position: fixed;
+      z-index: 10040;
+      display: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #000;
+      border: 1px solid var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       DUAL-MODE EDITOR DRAWER
+       ========================================================================== */
+    .dr-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+    }
+    .dr-bg.open { display: block; }
+    .drawer {
+      position: fixed;
+      z-index: 10001;
+      background: rgba(11, 11, 15, 0.985);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(var(--accent-rgb), 0.35);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      left: 0; right: 0; bottom: 0;
+      height: 86dvh;
+      max-height: 86vh;
+      border-radius: 20px 20px 0 0;
+      transform: translateY(105%);
+    }
+    .drawer.open { transform: translateY(0); }
+    @media (min-width: 768px) {
+      .drawer {
+        top: 0; bottom: 0; left: auto; right: 0;
+        width: 470px; height: 100dvh; max-height: 100vh;
+        border-radius: 0;
+        border-left: 1px solid rgba(var(--accent-rgb), 0.35);
+        transform: translateX(105%);
+      }
+      .drawer.open { transform: translateX(0); }
+    }
+    .dr-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .dr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .mode-tab {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.45);
+    }
+    .dr-tabs {
+      padding: 9px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+    .dt-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #d1d5db;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .dt-btn.active { background: rgba(var(--accent-rgb), 0.25); border-color: var(--accent); color: #fff; }
+    .dr-body { flex: 1; overflow-y: auto; padding: 14px 16px 28px; display: flex; flex-direction: column; gap: 12px; }
+
+    .ed-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ed-lbl { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #9ca3af; margin-bottom: 2px; }
+    .ed-inp {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: #fff;
+      font-size: 12px;
+      outline: none;
+    }
+    .ed-inp:focus { border-color: var(--accent); }
+    .ed-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f3f4f6;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .ed-btn:hover { border-color: var(--accent); }
+    .ed-danger { color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.12); }
+    .ed-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ed-row { display: flex; align-items: center; gap: 6px; }
+    .sl-head { display: flex; justify-content: space-between; font-size: 11px; color: #d1d5db; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10050;
+      transition: all 0.25s ease;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast-pill {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(12, 12, 16, 0.96);
+      border: 1px solid var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8), 0 0 16px rgba(var(--accent-rgb), 0.35);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+
+  <!-- Inline Tap-to-Edit Formatting Bar -->
+  <div id="fmtBar" class="fmt-bar" aria-label="Inline Text Formatting">
+    <span style="font-size:10px;font-weight:800;text-transform:uppercase;" class="accent">Tap Edit</span>
+    <button type="button" id="fmtSzDown" class="ed-btn" title="Smaller">A−</button>
+    <button type="button" id="fmtSzUp" class="ed-btn" title="Larger">A+</button>
+    <button type="button" id="fmtBold" class="ed-btn"><b>B</b></button>
+    <button type="button" id="fmtItalic" class="ed-btn"><i>I</i></button>
+    <button type="button" id="fmtAlignL" class="ed-btn">L</button>
+    <button type="button" id="fmtAlignC" class="ed-btn">C</button>
+    <button type="button" id="fmtAlignR" class="ed-btn">R</button>
+    <input type="color" id="fmtColor" value="#ffffff" style="width:26px;height:26px;border:0;background:none;cursor:pointer;" title="Text Color" />
+    <button type="button" id="fmtDone" class="qb-btn qb-main">Done</button>
+  </div>
+  <div id="dragTip">0 × 0 px</div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div id="navInner" class="container nav-inner"></div>
+    <div id="mobDrawer" class="mobile-drawer"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="appMain"></main>
+
+  <!-- Footer -->
+  <footer id="appFooter"></footer>
+
+  <!-- Reflection Modal -->
+  <div id="traitModal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="glass modal-box">
+      <button type="button" id="modalCloseX" class="modal-x" aria-label="Close">&times;</button>
+      <div class="ed-row" style="margin-bottom:10px;">
+        <span id="mCat" class="chip"></span>
+      </div>
+      <h3 id="mTitle" class="f-head card-h" style="margin-top:4px;"></h3>
+      <p id="mQuote" class="accent" style="font-weight:600;font-style:italic;margin:10px 0;"></p>
+      <p id="mBody" class="muted" style="line-height:1.7;"></p>
+      <div style="margin-top:20px;display:flex;justify-content:flex-end;">
+        <button type="button" id="modalCloseBtn" class="btn-ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Always-Visible Floating Quick Bar -->
+  <div class="quick-bar" aria-label="Live Editor Quick Bar">
+    <button type="button" id="qbUndo" class="qb-btn" title="Undo" disabled>&#8617;</button>
+    <button type="button" id="qbRedo" class="qb-btn" title="Redo" disabled>&#8618;</button>
+    <button type="button" id="qbTap" class="qb-btn">Tap Edit</button>
+    <button type="button" id="qbAa" class="qb-btn">Aa / Resize</button>
+    <button type="button" id="qbSimple" class="qb-btn qb-main">Simple Edit</button>
+    <button type="button" id="qbStudio" class="qb-btn qb-main">Full Studio</button>
+  </div>
+
+  <!-- Dual-Mode Editor Drawer -->
+  <div id="drBg" class="dr-bg"></div>
+  <aside id="editorDrawer" class="drawer" aria-label="Portfolio Editor">
+    <div class="dr-head">
+      <div class="dr-top">
+        <div>
+          <h3 class="f-head" style="font-size:22px;color:#fff;">Live Portfolio Editor</h3>
+          <p class="muted" style="font-size:11px;">Instant preview &amp; auto-save</p>
+        </div>
+        <button type="button" id="drClose" class="ed-btn" style="font-size:16px;padding:3px 10px;">&times;</button>
+      </div>
+      <div class="mode-switch">
+        <button type="button" id="btnModeSimple" class="mode-tab active">Simple Mode</button>
+        <button type="button" id="btnModeStudio" class="mode-tab">Full Studio</button>
+      </div>
+    </div>
+    <div id="drTabs" class="dr-tabs"></div>
+    <div id="drBody" class="dr-body"></div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite">
+    <div class="toast-pill"><span class="pulse-dot"></span><span id="toastTxt"></span></div>
+  </div>
+
+  <script id="portfolioScript">
+    (function () {
+      'use strict';
+
+      var STORE_KEY = 'santhosh_character_portfolio_v2';
+      var HEAD_FONTS = ['Barlow Condensed', 'Bebas Neue', 'Oswald', 'Anton', 'Space Grotesk', 'Syne', 'Montserrat', 'Rajdhani', 'Orbitron', 'Cinzel'];
+      var BODY_FONTS = ['Inter', 'Poppins', 'DM Sans', 'Plus Jakarta Sans', 'Roboto', 'Outfit', 'Manrope'];
+      var PRESETS = {
+        ember:   { label: 'Ember Red',   accent: '#ff2e1a', accent2: '#ff6a1a', bg: '#060606', surface: '#0e0e11', text: '#f5f5f7' },
+        cyan:    { label: 'Cyber Cyan',  accent: '#00e5ff', accent2: '#0077ff', bg: '#05090d', surface: '#0c141c', text: '#f0f9ff' },
+        violet:  { label: 'Neon Violet', accent: '#a855f7', accent2: '#ec4899', bg: '#07050b', surface: '#120d1a', text: '#faf5ff' },
+        gold:    { label: 'Molten Gold', accent: '#f59e0b', accent2: '#ff5500', bg: '#090704', surface: '#15110a', text: '#fffbeb' },
+        emerald: { label: 'Emerald',     accent: '#10b981', accent2: '#06b6d4', bg: '#040907', surface: '#0a1410', text: '#ecfdf5' },
+        ice:     { label: 'Ice White',   accent: '#e2e8f0', accent2: '#94a3b8', bg: '#070709', surface: '#121216', text: '#ffffff' }
+      };
+
+      var DEFAULT_STATE = /*__STATE_START__*/{
+        meta: {
+          brand: 'SANTHOSH',
+          copyright: '© 2026 Santhosh Kumar. All rights reserved.',
+          credit: 'Built with discipline, focus & intention.'
+        },
+        theme: {
+          preset: 'ember',
+          bg: '#060606',
+          surface: '#0e0e11',
+          accent: '#ff2e1a',
+          accent2: '#ff6a1a',
+          text: '#f5f5f7',
+          glow: 0.55,
+          particlesOn: true,
+          particleCount: 55
+        },
+        style: {
+          headFont: 'Barlow Condensed',
+          bodyFont: 'Inter',
+          customFonts: [],
+          uiScale: 100,
+          szHero: 96,
+          szSec: 54,
+          szBody: 15,
+          headTrack: -0.01,
+          headLh: 0.94,
+          headCase: 'uppercase',
+          heroW: 360,
+          heroH: 450,
+          heroRad: 24,
+          aboutW: 330,
+          aboutH: 400,
+          aboutRad: 24,
+          cardPad: 24,
+          cardRad: 18,
+          secPad: 84
+        },
+        sectionOrder: ['stats', 'who-i-am', 'about', 'my-code', 'personality', 'fuel', 'connect'],
+        visibility: { stats: true, 'who-i-am': true, about: true, 'my-code': true, personality: true, fuel: true, connect: true },
+        hero: {
+          eyebrow: 'PERSONAL PROFILE',
+          line1: 'SANTHOSH',
+          line2: 'KUMAR',
+          tagline: 'Disciplined. Focused. Driven by daily growth.',
+          intro: 'An 18-year-old building quiet momentum—combining sharp focus, intentional habits, and an eye for aesthetics while cutting out every distraction.',
+          ctaPrimary: 'Explore Who I Am',
+          ctaSecondary: 'Connect',
+          photo: ''
+        },
+        stats: [
+          { id: 's1', value: '18', label: 'Years Young' },
+          { id: 's2', value: '0', label: 'Room for Distractions' },
+          { id: 's3', value: 'Daily', label: 'Mindset of Growth' },
+          { id: 's4', value: 'Balanced', label: 'Logic + Aesthetics' }
+        ],
+        traits: [
+          { id: 't1', title: 'Goal-Oriented Discipline', category: 'Mindset', quote: 'Discipline stays steady long after motivation fades.', body: 'I believe in showing up on ordinary days without waiting for the right mood. Consistent daily action builds quiet, unstoppable momentum.' },
+          { id: 't2', title: 'Zero-Distraction Focus', category: 'Mindset', quote: 'Protect your attention like your most valuable asset.', body: 'Cutting out cheap noise, drama, and empty scrolling keeps energy locked on the things that genuinely move life forward.' },
+          { id: 't3', title: 'Daily Self-Improvement', category: 'Character', quote: 'Compete only with who you were yesterday.', body: 'Small, honest improvements repeated every single day compound into real character and lasting confidence.' },
+          { id: 't4', title: 'Logic Meets Aesthetics', category: 'Character', quote: 'Sharp structure and clean mood always belong together.', body: 'I value clear, grounded thinking alongside a strong eye for contrast, rhythm, and visual simplicity.' },
+          { id: 't5', title: 'Independent Curiosity', category: 'Character', quote: 'Never wait for permission to ask deeper questions.', body: 'Observing closely, thinking independently, and staying genuinely curious keep perspective fresh and clear.' },
+          { id: 't6', title: 'Grounded Balance', category: 'Lifestyle', quote: 'Stay ambitious inside, stay calm outside.', body: 'Real strength comes from balancing intense focus with stillness—gym, music, quiet hours, and clear peace of mind.' }
+        ],
+        about: {
+          photo: '',
+          paragraphs: [
+            'I’m Santhosh Kumar—18 years old, grounded, and committed to quiet daily progress. I value consistency over loud talk, clarity over confusion, and protecting my focus from unnecessary distractions.',
+            'I naturally balance logical thinking with an appreciation for clean aesthetics and mood. Outside my daily focus, I recharge through the gym, music, gaming, and quiet hours that keep my mind sharp and centered.'
+          ],
+          quote: 'Cut the distractions. Stay sharp. Move with intention.',
+          pills: ['Disciplined', 'Focused', 'Curious', 'Grounded', 'Intentional', 'Aesthetic Eye']
+        },
+        principles: [
+          { id: 'p1', num: '01', title: 'Silence Over Noise', body: 'Real work and real growth happen quietly. Let steady habits speak louder than big announcements.' },
+          { id: 'p2', num: '02', title: 'Consistency Beats Motivation', body: 'Motivation is temporary. Showing up every day with discipline is what builds lasting momentum.' },
+          { id: 'p3', num: '03', title: 'Protect Your Focus', body: 'What you choose to ignore matters as much as what you choose to chase. Guard your headspace.' },
+          { id: 'p4', num: '04', title: 'Balance Sharpness With Peace', body: 'Keep ambition fierce while keeping your energy calm, composed, and unbothered under pressure.' },
+          { id: 'p5', num: '05', title: 'Stay Curious, Stay Grounded', body: 'Keep questioning, observing, and evolving—without losing humility or gratitude for the basics.' }
+        ],
+        personality: [
+          { id: 'm1', label: 'Self-Discipline', tag: 'Core', pct: 95 },
+          { id: 'm2', label: 'Focus & Clarity', tag: 'Sharp', pct: 92 },
+          { id: 'm3', label: 'Daily Consistency', tag: 'Steady', pct: 90 },
+          { id: 'm4', label: 'Independent Curiosity', tag: 'High', pct: 88 },
+          { id: 'm5', label: 'Aesthetic Sense', tag: 'Strong', pct: 86 },
+          { id: 'm6', label: 'Calm Balance', tag: 'Grounded', pct: 85 }
+        ],
+        fuels: [
+          { id: 'f1', icon: 'gym', title: 'Gym', sub: 'Strength & discipline' },
+          { id: 'f2', icon: 'music', title: 'Music', sub: 'Rhythm & headspace' },
+          { id: 'f3', icon: 'gaming', title: 'Gaming', sub: 'Strategy & reset' },
+          { id: 'f4', icon: 'focus', title: 'Focus', sub: 'Quiet deep time' },
+          { id: 'f5', icon: 'cinema', title: 'Cinema', sub: 'Visual mood' },
+          { id: 'f6', icon: 'momentum', title: 'Momentum', sub: 'Daily progress' }
+        ],
+        contact: {
+          email: 'santhoshkumar02680@gmail.com',
+          heading: 'CONNECT',
+          sub: 'Open to real conversations, fresh perspectives, and good energy.'
+        }
+      }/*__STATE_END__*/;
+
+      // Safe storage helpers
+      function safeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+      function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+      function safeDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+      function clone(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function hexToRgb(hex) {
+        var c = String(hex || '').replace('#', '');
+        if (c.length !== 6) return '255, 46, 26';
+        var n = parseInt(c, 16);
+        return ((n >> 16) & 255) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255);
+      }
+
+      var state = loadState();
+      var undoStack = [];
+      var redoStack = [];
+      var drawerMode = 'simple'; // 'simple' | 'studio'
+      var studioTab = 'fonts';
+      var activeFilter = 'All';
+      var selectedEditEl = null;
+      var resetArmed = false;
+
+      function loadState() {
+        var raw = safeGet(STORE_KEY);
+        if (raw) {
+          try {
+            var parsed = JSON.parse(raw);
+            return Object.assign(clone(DEFAULT_STATE), parsed, {
+              meta: Object.assign({}, DEFAULT_STATE.meta, parsed.meta || {}),
+              theme: Object.assign({}, DEFAULT_STATE.theme, parsed.theme || {}),
+              style: Object.assign({}, DEFAULT_STATE.style, parsed.style || {}),
+              hero: Object.assign({}, DEFAULT_STATE.hero, parsed.hero || {}),
+              about: Object.assign({}, DEFAULT_STATE.about, parsed.about || {}),
+              contact: Object.assign({}, DEFAULT_STATE.contact, parsed.contact || {}),
+              visibility: Object.assign({}, DEFAULT_STATE.visibility, parsed.visibility || {})
+            });
+          } catch (e) {}
+        }
+        return clone(DEFAULT_STATE);
+      }
+      function saveState() { safeSet(STORE_KEY, JSON.stringify(state)); }
+      function pushUndo() {
+        undoStack.push(JSON.stringify(state));
+        if (undoStack.length > 25) undoStack.shift();
+        redoStack = [];
+        syncUndoButtons();
+      }
+      function doUndo() {
+        if (!undoStack.length) return;
+        redoStack.push(JSON.stringify(state));
+        state = JSON.parse(undoStack.pop());
+        saveState(); syncFonts(); renderAll(); if (isDrawerOpen()) renderDrawer();
+        showToast('Undid last change');
+      }
+      function doRedo() {
+        if (!redoStack.length) return;
+        undoStack.push(JSON.stringify(state));
+        state = JSON.parse(redoStack.pop());
+        saveState(); syncFonts(); renderAll(); if (isDrawerOpen()) renderDrawer();
+        showToast('Redid change');
+      }
+      function syncUndoButtons() {
+        document.getElementById('qbUndo').disabled = !undoStack.length;
+        document.getElementById('qbRedo').disabled = !redoStack.length;
+      }
+
+      var toastTimer;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        document.getElementById('toastTxt').textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+      }
+
+      function copyText(txt, okMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg || 'Copied!');
+        } catch (e) {
+          showToast(txt);
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Dynamic Google Font loader
+      function loadGoogleFont(name) {
+        if (!name) return;
+        var clean = name.trim();
+        var id = 'gf-' + clean.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        if (document.getElementById(id)) return;
+        var link = document.createElement('link');
+        link.id = id;
+        link.rel = 'stylesheet';
+        link.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(clean).replace(/%20/g, '+') + ':wght@400;500;600;700;800&display=swap';
+        document.getElementById('customFontsHost').appendChild(link);
+      }
+      function syncFonts() {
+        loadGoogleFont(state.style.headFont);
+        loadGoogleFont(state.style.bodyFont);
+        (state.style.customFonts || []).forEach(loadGoogleFont);
+      }
+
+      // Apply CSS Variables
+      function applyVars() {
+        var r = document.documentElement.style;
+        var t = state.theme, s = state.style;
+        r.setProperty('--bg', t.bg);
+        r.setProperty('--surface', t.surface);
+        r.setProperty('--surface-rgb', hexToRgb(t.surface));
+        r.setProperty('--accent', t.accent);
+        r.setProperty('--accent-2', t.accent2);
+        r.setProperty('--accent-rgb', hexToRgb(t.accent));
+        r.setProperty('--accent-2-rgb', hexToRgb(t.accent2));
+        r.setProperty('--text', t.text);
+        r.setProperty('--glow', String(t.glow));
+
+        r.setProperty('--font-head', "'" + s.headFont + "', Impact, sans-serif");
+        r.setProperty('--font-body', "'" + s.bodyFont + "', system-ui, sans-serif");
+        r.setProperty('--ui-scale', String(s.uiScale / 100));
+        r.setProperty('--sz-hero', s.szHero + 'px');
+        r.setProperty('--sz-sec', s.szSec + 'px');
+        r.setProperty('--sz-body', s.szBody + 'px');
+        r.setProperty('--head-track', s.headTrack + 'em');
+        r.setProperty('--head-lh', String(s.headLh));
+        r.setProperty('--head-case', s.headCase);
+
+        r.setProperty('--hero-w', s.heroW + 'px');
+        r.setProperty('--hero-h', s.heroH + 'px');
+        r.setProperty('--hero-rad', s.heroRad + 'px');
+        r.setProperty('--about-w', s.aboutW + 'px');
+        r.setProperty('--about-h', s.aboutH + 'px');
+        r.setProperty('--about-rad', s.aboutRad + 'px');
+
+        r.setProperty('--card-pad', s.cardPad + 'px');
+        r.setProperty('--card-rad', s.cardRad + 'px');
+        r.setProperty('--sec-pad', s.secPad + 'px');
+      }
+
+      // Crisp Inline SVGs for Fuel Tiles
+      function fuelIcon(name) {
+        var icons = {
+          gym: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg>',
+          music: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+          gaming: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>',
+          focus: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+          cinema: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 12h20M2 8h5M17 8h5M2 16h5M17 16h5"/></svg>',
+          momentum: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>'
+        };
+        return icons[name] || icons.momentum;
+      }
+
+      // Built-in Neon Visor Silhouette SVG
+      function visorSvg() {
+        return (
+          '<div style="width:100%;height:100%;position:relative;background:linear-gradient(180deg,#200506 0%,#0b0304 56%,#060606 100%);">' +
+            '<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(var(--accent-rgb),0.55) 0%,rgba(var(--accent-2-rgb),0.18) 44%,transparent 72%);"></div>' +
+            '<svg viewBox="0 0 400 500" style="width:100%;height:100%;position:relative;z-index:2;" aria-label="Neon visor silhouette portrait">' +
+              '<defs>' +
+                '<linearGradient id="rimL" x1="0%" y1="0%" x2="100%" y2="100%">' +
+                  '<stop offset="0%" stop-color="var(--accent-2)"/>' +
+                  '<stop offset="55%" stop-color="var(--accent)"/>' +
+                  '<stop offset="100%" stop-color="#190304"/>' +
+                '</linearGradient>' +
+                '<linearGradient id="visB" x1="0%" y1="0%" x2="100%" y2="0%">' +
+                  '<stop offset="0%" stop-color="var(--accent)"/>' +
+                  '<stop offset="50%" stop-color="#fff4f0"/>' +
+                  '<stop offset="100%" stop-color="var(--accent-2)"/>' +
+                '</linearGradient>' +
+              '</defs>' +
+              '<line x1="24" y1="432" x2="382" y2="74" stroke="var(--accent)" stroke-opacity="0.22" stroke-width="1.5"/>' +
+              '<path d="M38 500 C54 390,118 352,168 338 L232 338 C282 352,346 390,362 500 Z" fill="#110304" stroke="url(#rimL)" stroke-width="2.5"/>' +
+              '<path d="M168 292 L168 352 Q200 374 232 352 L232 292 Z" fill="#0d0203"/>' +
+              '<path d="M124 196 C122 120,158 84,204 84 C252 84,284 126,278 196 C274 248,244 302,200 308 C156 302,126 248,124 196 Z" fill="#0c0203" stroke="url(#rimL)" stroke-width="3"/>' +
+              '<path d="M120 184 C108 126,138 72,200 66 C255 60,296 100,284 174 C272 134,242 114,198 116 C158 118,134 142,120 184 Z" fill="#070102" stroke="var(--accent)" stroke-width="2"/>' +
+              '<g class="visor-anim">' +
+                '<path d="M112 178 Q200 163 288 183 L284 201 Q200 181 116 196 Z" fill="url(#visB)"/>' +
+                '<path d="M74 184 Q200 165 326 190" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>' +
+              '</g>' +
+            '</svg>' +
+          '</div>'
+        );
+      }
+
+      // Render Navbar
+      function renderNav() {
+        var links = [
+          ['Who I Am', '#who-i-am'],
+          ['About', '#about'],
+          ['My Code', '#my-code'],
+          ['Traits', '#personality'],
+          ['Fuel', '#fuel'],
+          ['Connect', '#connect']
+        ];
+        document.getElementById('navInner').innerHTML =
+          '<a href="#hero" class="f-head nav-brand"><span data-edit="meta.brand">' + esc(state.meta.brand) + '</span><span class="dot">.</span></a>' +
+          '<nav class="nav-links">' + links.map(function (l) { return '<a href="' + l[1] + '">' + l[0] + '</a>'; }).join('') + '</nav>' +
+          '<div class="nav-actions">' +
+            '<button type="button" id="navCustBtn" class="nav-cust">Customize</button>' +
+            '<button type="button" id="mobBtn" class="mob-toggle" aria-label="Menu">&#9776;</button>' +
+          '</div>';
+        document.getElementById('mobDrawer').innerHTML = links.map(function (l) {
+          return '<a href="' + l[1] + '" class="mob-lnk">' + l[0] + '</a>';
+        }).join('');
+        document.getElementById('navCustBtn').onclick = function () { openDrawer('simple'); };
+        document.getElementById('mobBtn').onclick = function () { document.getElementById('mobDrawer').classList.toggle('open'); };
+        document.querySelectorAll('.mob-lnk').forEach(function (a) {
+          a.onclick = function () { document.getElementById('mobDrawer').classList.remove('open'); };
+        });
+      }
+
+      function renderSectionHtml(id) {
+        if (!state.visibility[id]) return '';
+
+        if (id === 'stats') {
+          return '<section id="stats" style="padding:26px 0;"><div class="container"><div class="stats-grid">' +
+            state.stats.map(function (s) {
+              return '<div class="glass stat-tile"><div class="stat-top-line"></div><div class="f-head stat-num">' + esc(s.value) + '</div><div class="stat-lbl accent">' + esc(s.label) + '</div></div>';
+            }).join('') +
+          '</div></div></section>';
+        }
+
+        if (id === 'who-i-am') {
+          var cats = ['All', 'Mindset', 'Character', 'Lifestyle'];
+          var list = activeFilter === 'All' ? state.traits : state.traits.filter(function (t) { return t.category === activeFilter; });
+          return '<section id="who-i-am" class="section">' +
+            '<div class="orb" style="width:420px;height:420px;top:24%;left:50%;transform:translateX(-50%);"></div>' +
+            '<div class="container">' +
+              '<div class="sec-head"><p class="sec-kicker accent">MINDSET &amp; VALUES</p><h2 class="f-head sec-title">WHO I AM<span class="dot">.</span></h2><p class="sec-sub">Core qualities that shape how I think, focus, and move forward every day.</p></div>' +
+              '<div class="filter-bar">' + cats.map(function (c) {
+                return '<button type="button" data-cat="' + c + '" class="filter-btn' + (c === activeFilter ? ' active' : '') + '">' + c + '</button>';
+              }).join('') + '</div>' +
+              '<div class="traits-grid">' + list.map(function (t) {
+                return '<article class="glass trait-card" data-tid="' + esc(t.id) + '" role="button" tabindex="0">' +
+                  '<div><span class="chip">' + esc(t.category) + '</span><h3 class="f-head card-h">' + esc(t.title) + '</h3><p class="muted">“' + esc(t.quote) + '”</p></div>' +
+                  '<div class="trait-foot"><span>Read Reflection</span><span class="accent">&rarr;</span></div>' +
+                '</article>';
+              }).join('') + '</div>' +
+            '</div></section>';
+        }
+
+        if (id === 'about') {
+          var ab = state.about;
+          return '<section id="about" class="section"><div class="container"><div class="about-grid">' +
+            '<div>' +
+              '<p class="sec-kicker accent" style="margin-bottom:6px;">THE PERSON</p>' +
+              '<h2 class="f-head sec-title" style="margin-bottom:18px;">ABOUT SANTHOSH<span class="dot">.</span></h2>' +
+              '<div class="glass about-box">' +
+                ab.paragraphs.map(function (p, i) { return '<p class="muted" data-edit="about.paragraphs.' + i + '">' + esc(p) + '</p>'; }).join('') +
+                '<blockquote class="quote-box"><p class="f-head" style="font-size:24px;color:#fff;" data-edit="about.quote">“' + esc(ab.quote) + '”</p></blockquote>' +
+                '<div class="pills-row">' + ab.pills.map(function (p) { return '<span class="chip">' + esc(p) + '</span>'; }).join('') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="portrait-wrap">' +
+              '<div class="portrait-frame about-frame" data-resize="about">' +
+                (ab.photo ? '<img src="' + esc(ab.photo) + '" alt="Santhosh Kumar portrait" />' : visorSvg()) +
+                '<div class="resize-handle" data-handle="about" title="Drag to resize">&#8600;</div>' +
+              '</div>' +
+            '</div>' +
+          '</div></div></section>';
+        }
+
+        if (id === 'my-code') {
+          return '<section id="my-code" class="section"><div class="container">' +
+            '<div class="sec-head"><p class="sec-kicker accent">PERSONAL PRINCIPLES</p><h2 class="f-head sec-title">MY CODE<span class="dot">.</span></h2><p class="sec-sub">Five grounded rules I aim to live by every day.</p></div>' +
+            '<div class="code-wrap">' + state.principles.map(function (p) {
+              return '<div class="glass code-item">' +
+                '<button type="button" class="code-trigger" aria-expanded="false">' +
+                  '<div class="code-left"><span class="code-num">' + esc(p.num) + '</span><h3 class="f-head" style="font-size:24px;color:#fff;">' + esc(p.title) + '</h3></div>' +
+                  '<span class="code-plus">+</span>' +
+                '</button>' +
+                '<div class="code-panel"><div class="code-panel-inner">' + esc(p.body) + '</div></div>' +
+              '</div>';
+            }).join('') + '</div>' +
+          '</div></section>';
+        }
+
+        if (id === 'personality') {
+          return '<section id="personality" class="section"><div class="container">' +
+            '<div class="sec-head"><p class="sec-kicker accent">BALANCE SNAPSHOT</p><h2 class="f-head sec-title">PERSONALITY<span class="dot">.</span></h2><p class="sec-sub">Qualitative balance of the traits that drive my daily energy.</p></div>' +
+            '<div id="metersBox" class="meters-grid">' + state.personality.map(function (m) {
+              return '<div class="glass meter-box">' +
+                '<div class="meter-top"><strong style="color:#fff;">' + esc(m.label) + '</strong><span class="chip">' + esc(m.tag) + ' (' + Number(m.pct) + '%)</span></div>' +
+                '<div class="meter-track"><div class="meter-fill" style="--target-w:' + Number(m.pct) + '%;width:' + Number(m.pct) + '%;"></div></div>' +
+              '</div>';
+            }).join('') + '</div>' +
+          '</div></section>';
+        }
+
+        if (id === 'fuel') {
+          return '<section id="fuel" class="section"><div class="container">' +
+            '<div class="sec-head"><p class="sec-kicker accent">DAILY ANCHORS</p><h2 class="f-head sec-title">WHAT FUELS ME<span class="dot">.</span></h2><p class="sec-sub">Simple routines that keep me grounded, sharp, and centered.</p></div>' +
+            '<div class="fuel-row">' + state.fuels.map(function (f) {
+              return '<div class="glass fuel-tile">' +
+                '<div class="fuel-svg-box">' + fuelIcon(f.icon) + '</div>' +
+                '<h3 class="f-head fuel-title">' + esc(f.title) + '</h3>' +
+                '<p class="fuel-sub">' + esc(f.sub) + '</p>' +
+              '</div>';
+            }).join('') + '</div>' +
+          '</div></section>';
+        }
+
+        if (id === 'connect') {
+          var c = state.contact;
+          return '<section id="connect" class="section">' +
+            '<div class="orb" style="width:460px;height:460px;bottom:0;left:50%;transform:translateX(-50%);"></div>' +
+            '<div class="container">' +
+              '<div class="sec-head"><p class="sec-kicker accent">REACH OUT</p><h2 class="f-head sec-title">' + esc(c.heading) + '<span class="dot">.</span></h2><p class="sec-sub">' + esc(c.sub) + '</p></div>' +
+              '<div class="glass connect-box">' +
+                '<div class="email-bar">' +
+                  '<div><span class="lbl" style="margin:0;">Email Address</span><div class="email-txt" data-edit="contact.email">' + esc(c.email) + '</div></div>' +
+                  '<button type="button" id="copyEmailBtn" class="btn-ghost">Copy Email</button>' +
+                '</div>' +
+                '<form id="connectForm" style="display:flex;flex-direction:column;gap:12px;" novalidate>' +
+                  '<div class="form-2">' +
+                    '<div><label class="lbl">Your Name</label><input id="fName" class="inp" placeholder="Name" required /></div>' +
+                    '<div><label class="lbl">Your Email</label><input id="fEmail" type="email" class="inp" placeholder="you@example.com" required /></div>' +
+                  '</div>' +
+                  '<div><label class="lbl">Message</label><textarea id="fMsg" rows="4" class="inp" placeholder="Say hello or share a thought..." required></textarea></div>' +
+                  '<div style="text-align:center;margin-top:4px;"><button type="submit" class="btn-primary">Send Message</button></div>' +
+                '</form>' +
+              '</div>' +
+            '</div></section>';
+        }
+        return '';
+      }
+
+      function renderAll() {
+        applyVars();
+        renderNav();
+        var h = state.hero;
+        var heroHtml =
+          '<section id="hero" class="hero">' +
+            '<div class="orb" style="width:400px;height:400px;top:-60px;left:-90px;"></div>' +
+            '<div class="orb" style="width:460px;height:460px;top:24%;right:-110px;"></div>' +
+            '<div class="container"><div class="hero-grid">' +
+              '<div class="hero-text">' +
+                '<div class="glass eyebrow accent"><span class="pulse-dot"></span><span data-edit="hero.eyebrow">' + esc(h.eyebrow) + '</span></div>' +
+                '<h1 class="f-head hero-name"><span data-edit="hero.line1">' + esc(h.line1) + '</span><span data-edit="hero.line2">' + esc(h.line2) + '<b class="dot">.</b></span></h1>' +
+                '<p class="hero-tag" data-edit="hero.tagline">' + esc(h.tagline) + '</p>' +
+                '<p class="hero-intro" data-edit="hero.intro">' + esc(h.intro) + '</p>' +
+                '<div class="hero-btns">' +
+                  '<a href="#who-i-am" class="btn-primary">' + esc(h.ctaPrimary) + ' &rarr;</a>' +
+                  '<a href="#connect" class="btn-ghost">' + esc(h.ctaSecondary) + '</a>' +
+                '</div>' +
+              '</div>' +
+              '<div class="portrait-wrap">' +
+                '<div class="portrait-frame hero-frame" data-resize="hero">' +
+                  (h.photo ? '<img src="' + esc(h.photo) + '" alt="Santhosh Kumar" />' : visorSvg()) +
+                  '<div class="resize-handle" data-handle="hero" title="Drag to resize">&#8600;</div>' +
+                '</div>' +
+              '</div>' +
+            '</div></div>' +
+          '</section>';
+
+        document.getElementById('appMain').innerHTML = heroHtml + state.sectionOrder.map(renderSectionHtml).join('');
+        document.getElementById('appFooter').innerHTML =
+          '<div class="container"><p>' + esc(state.meta.copyright) + '</p><p style="margin-top:4px;opacity:0.75;">' + esc(state.meta.credit) + '</p></div>';
+
+        bindEvents();
+        syncUndoButtons();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.filter-btn').forEach(function (b) {
+          b.onclick = function () { activeFilter = b.dataset.cat; renderAll(); };
+        });
+        document.querySelectorAll('.trait-card').forEach(function (card) {
+          card.onclick = function () { openModal(card.dataset.tid); };
+        });
+        document.querySelectorAll('.code-trigger').forEach(function (btn) {
+          btn.onclick = function () {
+            var item = btn.closest('.code-item');
+            var open = item.classList.toggle('open');
+            btn.setAttribute('aria-expanded', String(open));
+          };
+        });
+        var cp = document.getElementById('copyEmailBtn');
+        if (cp) cp.onclick = function () { copyText(state.contact.email, 'Email copied!'); };
+        var cf = document.getElementById('connectForm');
+        if (cf) cf.onsubmit = function (e) {
+          e.preventDefault();
+          var n = document.getElementById('fName').value.trim();
+          var em = document.getElementById('fEmail').value.trim();
+          var msg = document.getElementById('fMsg').value.trim();
+          if (!n || !msg) { showToast('Please enter your name and message.'); return; }
+          var url = 'mailto:' + encodeURIComponent(state.contact.email) +
+            '?subject=' + encodeURIComponent('Portfolio Message from ' + n) +
+            '&body=' + encodeURIComponent('Hi Santhosh,\n\n' + msg + '\n\n— ' + n + (em ? ' (' + em + ')' : ''));
+          showToast('Opening email client...');
+          setTimeout(function () { window.location.href = url; }, 250);
+        };
+
+        // Re-enable Tap-to-Edit if active
+        if (document.body.classList.contains('tap-edit')) applyTapEdit(true);
+        bindResizeHandles();
+      }
+
+      // Trait Modal
+      var modal = document.getElementById('traitModal');
+      function openModal(id) {
+        var t = state.traits.find(function (x) { return x.id === id; });
+        if (!t) return;
+        document.getElementById('mCat').textContent = t.category;
+        document.getElementById('mTitle').textContent = t.title;
+        document.getElementById('mQuote').textContent = '“' + t.quote + '”';
+        document.getElementById('mBody').textContent = t.body;
+        modal.classList.add('open');
+      }
+      function closeModal() { modal.classList.remove('open'); }
+      document.getElementById('modalCloseX').onclick = closeModal;
+      document.getElementById('modalCloseBtn').onclick = closeModal;
+      modal.onclick = function (e) { if (e.target === modal) closeModal(); };
+
+      // Tap-to-Edit Mode
+      function setPath(obj, path, val) {
+        var parts = path.split('.');
+        var cur = obj;
+        for (var i = 0; i < parts.length - 1; i++) cur = cur[parts[i]];
+        cur[parts[parts.length - 1]] = val;
+      }
+      function applyTapEdit(on) {
+        document.querySelectorAll('[data-edit]').forEach(function (el) {
+          el.setAttribute('contenteditable', on ? 'true' : 'false');
+          el.onclick = on ? function (e) { e.stopPropagation(); selectedEditEl = el; } : null;
+          el.oninput = on ? function () { setPath(state, el.dataset.edit, el.textContent); saveState(); } : null;
+        });
+      }
+      function toggleTapEdit(force) {
+        var on = force !== undefined ? force : !document.body.classList.contains('tap-edit');
+        document.body.classList.toggle('tap-edit', on);
+        document.getElementById('fmtBar').classList.toggle('open', on);
+        document.getElementById('qbTap').classList.toggle('active', on);
+        applyTapEdit(on);
+        if (on) showToast('Tap any highlighted text to edit');
+      }
+      document.getElementById('fmtDone').onclick = function () { toggleTapEdit(false); };
+      document.getElementById('fmtSzDown').onclick = function () { if (!selectedEditEl) return; var sz = parseInt(getComputedStyle(selectedEditEl).fontSize, 10) || 16; selectedEditEl.style.fontSize = Math.max(11, sz - 2) + 'px'; };
+      document.getElementById('fmtSzUp').onclick = function () { if (!selectedEditEl) return; var sz = parseInt(getComputedStyle(selectedEditEl).fontSize, 10) || 16; selectedEditEl.style.fontSize = Math.min(120, sz + 2) + 'px'; };
+      document.getElementById('fmtBold').onclick = function () { if (!selectedEditEl) return; selectedEditEl.style.fontWeight = selectedEditEl.style.fontWeight === '800' ? '400' : '800'; };
+      document.getElementById('fmtItalic').onclick = function () { if (!selectedEditEl) return; selectedEditEl.style.fontStyle = selectedEditEl.style.fontStyle === 'italic' ? 'normal' : 'italic'; };
+      document.getElementById('fmtAlignL').onclick = function () { if (selectedEditEl) selectedEditEl.style.textAlign = 'left'; };
+      document.getElementById('fmtAlignC').onclick = function () { if (selectedEditEl) selectedEditEl.style.textAlign = 'center'; };
+      document.getElementById('fmtAlignR').onclick = function () { if (selectedEditEl) selectedEditEl.style.textAlign = 'right'; };
+      document.getElementById('fmtColor').oninput = function (e) { if (selectedEditEl) selectedEditEl.style.color = e.target.value; };
+
+      // Drag-to-Resize Portrait Handles
+      function bindResizeHandles() {
+        var tip = document.getElementById('dragTip');
+        document.querySelectorAll('.resize-handle').forEach(function (handle) {
+          handle.onpointerdown = function (e) {
+            e.preventDefault(); e.stopPropagation();
+            var kind = handle.dataset.handle;
+            var box = handle.closest('.portrait-frame');
+            var rect = box.getBoundingClientRect();
+            var sx = e.clientX, sy = e.clientY, sw = rect.width, sh = rect.height;
+            pushUndo();
+            try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+            tip.style.display = 'block';
+            handle.onpointermove = function (ev) {
+              var w = Math.max(180, Math.min(540, Math.round(sw + (ev.clientX - sx))));
+              var h = Math.max(200, Math.min(620, Math.round(sh + (ev.clientY - sy))));
+              if (kind === 'hero') { state.style.heroW = w; state.style.heroH = h; }
+              else { state.style.aboutW = w; state.style.aboutH = h; }
+              applyVars();
+              tip.textContent = w + ' × ' + h + ' px';
+              tip.style.left = Math.min(window.innerWidth - 120, ev.clientX + 12) + 'px';
+              tip.style.top = Math.max(10, ev.clientY - 30) + 'px';
+            };
+            handle.onpointerup = function () {
+              handle.onpointermove = null;
+              handle.onpointerup = null;
+              tip.style.display = 'none';
+              saveState();
+            };
+          };
+        });
+      }
+
+      // Photo Upload helper
+      function readImageFile(file, cb) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (e) { cb(e.target.result); };
+        reader.readAsDataURL(file);
+      }
+
+      // Export Standalone HTML safely
+      function downloadHtml(keepEditor) {
+        toggleTapEdit(false);
+        document.body.classList.remove('drag-resize');
+        closeDrawer();
+        setTimeout(function () {
+          var docClone = document.documentElement.cloneNode(true);
+          if (!keepEditor) {
+            ['.quick-bar', '#editorDrawer', '#drBg', '#fmtBar', '#dragTip'].forEach(function (sel) {
+              var n = docClone.querySelector(sel);
+              if (n) n.remove();
+            });
+          }
+          var sc = docClone.querySelector('#portfolioScript');
+          if (sc) {
+            var safeJson = JSON.stringify(state).replace(/<\/script>/gi, '<' + '\\/script>');
+            sc.textContent = sc.textContent.replace(/\/\*__STATE_START__\*\/[\s\S]*?\/\*__STATE_END__\*\//, '/*__STATE_START__*/' + safeJson + '/*__STATE_END__*/');
+          }
+          var blob = new Blob(['<!DOCTYPE html>\n' + docClone.outerHTML], { type: 'text/html;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = keepEditor ? 'santhosh-portfolio.html' : 'santhosh-portfolio-public.html';
+          a.click();
+          showToast('HTML downloaded!');
+        }, 120);
+      }
+
+      // Drawer Control
+      var drawer = document.getElementById('editorDrawer');
+      var drBg = document.getElementById('drBg');
+      function isDrawerOpen() { return drawer.classList.contains('open'); }
+      function openDrawer(mode, tab) {
+        if (mode) drawerMode = mode;
+        if (tab) studioTab = tab;
+        drawer.classList.add('open');
+        drBg.classList.add('open');
+        renderDrawer();
+      }
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        drBg.classList.remove('open');
+      }
+
+      document.getElementById('drClose').onclick = closeDrawer;
+      drBg.onclick = closeDrawer;
+      document.getElementById('btnModeSimple').onclick = function () { openDrawer('simple'); };
+      document.getElementById('btnModeStudio').onclick = function () { openDrawer('studio', studioTab); };
+      document.getElementById('qbSimple').onclick = function () { openDrawer('simple'); };
+      document.getElementById('qbStudio').onclick = function () { openDrawer('studio', 'fonts'); };
+      document.getElementById('qbAa').onclick = function () { openDrawer('studio', 'fonts'); };
+      document.getElementById('qbTap').onclick = function () { toggleTapEdit(); };
+      document.getElementById('qbUndo').onclick = doUndo;
+      document.getElementById('qbRedo').onclick = doRedo;
+
+      function sliderMarkup(key, label, min, max, step, unit) {
+        return '<div><div class="sl-head"><span>' + label + '</span><span id="val_' + key + '">' + state.style[key] + unit + '</span></div>' +
+          '<input type="range" data-sl="' + key + '" data-unit="' + unit + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + state.style[key] + '" /></div>';
+      }
+
+      function renderDrawer() {
+        document.getElementById('btnModeSimple').classList.toggle('active', drawerMode === 'simple');
+        document.getElementById('btnModeStudio').classList.toggle('active', drawerMode === 'studio');
+        var tabsEl = document.getElementById('drTabs');
+        var body = document.getElementById('drBody');
+
+        if (drawerMode === 'simple') {
+          tabsEl.innerHTML = '';
+          tabsEl.style.display = 'none';
+          body.innerHTML =
+            '<div class="ed-card"><label class="ed-lbl">Theme Presets</label><div class="ed-g2">' +
+              Object.keys(PRESETS).map(function (k) {
+                var p = PRESETS[k];
+                return '<button type="button" data-pre="' + k + '" class="ed-btn ed-row"><span style="width:11px;height:11px;border-radius:50%;background:' + p.accent + ';"></span>' + p.label + '</button>';
+              }).join('') +
+            '</div></div>' +
+            '<div class="ed-card">' +
+              '<label class="ed-lbl">Display Name</label><div class="ed-g2"><input id="sL1" class="ed-inp" value="' + esc(state.hero.line1) + '"/><input id="sL2" class="ed-inp" value="' + esc(state.hero.line2) + '"/></div>' +
+              '<label class="ed-lbl">Tagline</label><input id="sTag" class="ed-inp" value="' + esc(state.hero.tagline) + '"/>' +
+              '<label class="ed-lbl">Short Intro</label><textarea id="sIntro" rows="2" class="ed-inp">' + esc(state.hero.intro) + '</textarea>' +
+              '<label class="ed-lbl">About Bio (blank line = new paragraph)</label><textarea id="sBio" rows="3" class="ed-inp">' + esc(state.about.paragraphs.join('\n\n')) + '</textarea>' +
+              '<label class="ed-lbl">Personal Quote</label><input id="sQuote" class="ed-inp" value="' + esc(state.about.quote) + '"/>' +
+              '<label class="ed-lbl">Email</label><input id="sEmail" class="ed-inp" value="' + esc(state.contact.email) + '"/>' +
+            '</div>' +
+            '<div class="ed-card">' +
+              '<label class="ed-lbl">Heading Font</label><select id="sFont" class="ed-inp">' + HEAD_FONTS.map(function (f) { return '<option value="' + f + '"' + (state.style.headFont === f ? ' selected' : '') + '>' + f + '</option>'; }).join('') + '</select>' +
+              sliderMarkup('uiScale', 'Quick UI Scale', 75, 125, 1, '%') +
+            '</div>' +
+            '<div class="ed-card">' +
+              '<label class="ed-lbl">Hero Photo Upload</label><div class="ed-row"><input id="sHeroFile" type="file" accept="image/*" style="font-size:11px;color:#9ca3af;flex:1;"/>' + (state.hero.photo ? '<button type="button" id="sHeroRm" class="ed-btn ed-danger">Remove</button>' : '') + '</div>' +
+              '<label class="ed-lbl">About Photo Upload</label><div class="ed-row"><input id="sAboutFile" type="file" accept="image/*" style="font-size:11px;color:#9ca3af;flex:1;"/>' + (state.about.photo ? '<button type="button" id="sAboutRm" class="ed-btn ed-danger">Remove</button>' : '') + '</div>' +
+            '</div>' +
+            '<button type="button" id="sDlBtn" class="btn-primary" style="width:100%;">Download HTML</button>';
+
+          body.querySelectorAll('[data-pre]').forEach(function (b) {
+            b.onclick = function () { pushUndo(); Object.assign(state.theme, { preset: b.dataset.pre }, PRESETS[b.dataset.pre]); saveState(); applyVars(); showToast('Theme updated'); };
+          });
+          document.getElementById('sL1').oninput = function (e) { state.hero.line1 = e.target.value; saveState(); renderAll(); };
+          document.getElementById('sL2').oninput = function (e) { state.hero.line2 = e.target.value; saveState(); renderAll(); };
+          document.getElementById('sTag').oninput = function (e) { state.hero.tagline = e.target.value; saveState(); renderAll(); };
+          document.getElementById('sIntro').oninput = function (e) { state.hero.intro = e.target.value; saveState(); renderAll(); };
+          document.getElementById('sBio').oninput = function (e) { state.about.paragraphs = e.target.value.split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean); saveState(); renderAll(); };
+          document.getElementById('sQuote').oninput = function (e) { state.about.quote = e.target.value; saveState(); renderAll(); };
+          document.getElementById('sEmail').oninput = function (e) { state.contact.email = e.target.value; saveState(); renderAll(); };
+          document.getElementById('sFont').onchange = function (e) { pushUndo(); state.style.headFont = e.target.value; loadGoogleFont(e.target.value); applyVars(); saveState(); };
+          body.querySelectorAll('[data-sl]').forEach(function (sl) {
+            sl.oninput = function () { state.style[sl.dataset.sl] = Number(sl.value); document.getElementById('val_' + sl.dataset.sl).textContent = sl.value + sl.dataset.unit; applyVars(); saveState(); };
+          });
+          document.getElementById('sHeroFile').onchange = function (e) { readImageFile(e.target.files[0], function (d) { pushUndo(); state.hero.photo = d; saveState(); renderAll(); renderDrawer(); showToast('Hero photo updated'); }); };
+          if (document.getElementById('sHeroRm')) document.getElementById('sHeroRm').onclick = function () { state.hero.photo = ''; saveState(); renderAll(); renderDrawer(); };
+          document.getElementById('sAboutFile').onchange = function (e) { readImageFile(e.target.files[0], function (d) { pushUndo(); state.about.photo = d; saveState(); renderAll(); renderDrawer(); showToast('About photo updated'); }); };
+          if (document.getElementById('sAboutRm')) document.getElementById('sAboutRm').onclick = function () { state.about.photo = ''; saveState(); renderAll(); renderDrawer(); };
+          document.getElementById('sDlBtn').onclick = function () { downloadHtml(true); };
+          return;
+        }
+
+        // Full Studio Mode (5 Tabs)
+        tabsEl.style.display = 'flex';
+        var stTabs = [
+          ['fonts', 'Fonts & Resize'],
+          ['theme', 'Theme & FX'],
+          ['sections', 'Sections'],
+          ['content', 'Content'],
+          ['export', 'Save & Export']
+        ];
+        tabsEl.innerHTML = stTabs.map(function (t) {
+          return '<button type="button" data-st="' + t[0] + '" class="dt-btn' + (t[0] === studioTab ? ' active' : '') + '">' + t[1] + '</button>';
+        }).join('');
+        tabsEl.querySelectorAll('[data-st]').forEach(function (b) {
+          b.onclick = function () { studioTab = b.dataset.st; renderDrawer(); };
+        });
+
+        if (studioTab === 'fonts') {
+          var s = state.style;
+          var allH = HEAD_FONTS.concat((s.customFonts || []).filter(function (f) { return HEAD_FONTS.indexOf(f) === -1; }));
+          var allB = BODY_FONTS.concat((s.customFonts || []).filter(function (f) { return BODY_FONTS.indexOf(f) === -1; }));
+          body.innerHTML =
+            '<div class="ed-card">' +
+              '<label class="ed-lbl">Heading Font</label><select id="stHeadF" class="ed-inp">' + allH.map(function (f) { return '<option value="' + esc(f) + '"' + (s.headFont === f ? ' selected' : '') + '>' + esc(f) + '</option>'; }).join('') + '</select>' +
+              '<label class="ed-lbl">Body Font</label><select id="stBodyF" class="ed-inp">' + allB.map(function (f) { return '<option value="' + esc(f) + '"' + (s.bodyFont === f ? ' selected' : '') + '>' + esc(f) + '</option>'; }).join('') + '</select>' +
+              '<label class="ed-lbl">Custom Google Font Loader</label><div class="ed-row"><input id="stCustomF" class="ed-inp" placeholder="e.g. Kanit or Sora"/><button type="button" id="stApplyF" class="ed-btn">Apply</button></div>' +
+              '<label class="ed-row" style="font-size:12px;"><input type="checkbox" id="stUpper"' + (s.headCase === 'uppercase' ? ' checked' : '') + '/> Uppercase Headings</label>' +
+            '</div>' +
+            '<div class="ed-card">' +
+              sliderMarkup('uiScale', 'UI Scale', 75, 125, 1, '%') +
+              sliderMarkup('szHero', 'Hero Name Size', 46, 140, 1, 'px') +
+              sliderMarkup('szSec', 'Section Heading Size', 28, 84, 1, 'px') +
+              sliderMarkup('szBody', 'Body Size', 12, 22, 1, 'px') +
+              sliderMarkup('headTrack', 'Letter Spacing', -0.05, 0.2, 0.01, 'em') +
+              sliderMarkup('headLh', 'Line Height', 0.85, 1.4, 0.02, '') +
+            '</div>' +
+            '<div class="ed-card">' +
+              sliderMarkup('heroW', 'Hero Portrait Width', 200, 520, 2, 'px') +
+              sliderMarkup('heroH', 'Hero Portrait Height', 240, 600, 2, 'px') +
+              sliderMarkup('heroRad', 'Hero Portrait Radius', 0, 48, 1, 'px') +
+              sliderMarkup('aboutW', 'About Portrait Width', 200, 500, 2, 'px') +
+              sliderMarkup('aboutH', 'About Portrait Height', 240, 560, 2, 'px') +
+              sliderMarkup('aboutRad', 'About Portrait Radius', 0, 48, 1, 'px') +
+              sliderMarkup('cardPad', 'Card Padding', 12, 40, 1, 'px') +
+              sliderMarkup('cardRad', 'Card Radius', 0, 32, 1, 'px') +
+              sliderMarkup('secPad', 'Section Vertical Spacing', 36, 140, 2, 'px') +
+            '</div>';
+          document.getElementById('stHeadF').onchange = function (e) { pushUndo(); s.headFont = e.target.value; loadGoogleFont(e.target.value); applyVars(); saveState(); };
+          document.getElementById('stBodyF').onchange = function (e) { pushUndo(); s.bodyFont = e.target.value; loadGoogleFont(e.target.value); applyVars(); saveState(); };
+          document.getElementById('stApplyF').onclick = function () {
+            var name = document.getElementById('stCustomF').value.trim(); if (!name) return;
+            pushUndo(); if (!s.customFonts) s.customFonts = []; if (s.customFonts.indexOf(name) === -1) s.customFonts.push(name);
+            s.headFont = name; loadGoogleFont(name); applyVars(); saveState(); renderDrawer(); showToast('Loaded "' + name + '"');
+          };
+          document.getElementById('stUpper').onchange = function (e) { s.headCase = e.target.checked ? 'uppercase' : 'none'; applyVars(); saveState(); };
+          body.querySelectorAll('[data-sl]').forEach(function (sl) {
+            sl.oninput = function () { s[sl.dataset.sl] = Number(sl.value); document.getElementById('val_' + sl.dataset.sl).textContent = sl.value + sl.dataset.unit; applyVars(); saveState(); };
+          });
+        }
+
+        if (studioTab === 'theme') {
+          var t = state.theme;
+          body.innerHTML =
+            '<div class="ed-card"><label class="ed-lbl">6 Color Presets</label><div class="ed-g2">' +
+              Object.keys(PRESETS).map(function (k) { var p = PRESETS[k]; return '<button type="button" data-tp="' + k + '" class="ed-btn ed-row"><span style="width:11px;height:11px;border-radius:50%;background:' + p.accent + ';"></span>' + p.label + '</button>'; }).join('') +
+            '</div></div>' +
+            '<div class="ed-card"><div class="ed-g2">' +
+              [['accent', 'Accent'], ['surface', 'Surface'], ['text', 'Text']].map(function (pair) {
+                return '<div class="ed-row"><input type="color" data-tc="' + pair[0] + '" value="' + esc(t[pair[0]]) + '" style="width:28px;height:28px;border:0;background:none;"/><span style="font-size:12px;">' + pair[1] + '</span></div>';
+              }).join('') +
+            '</div></div>' +
+            '<div class="ed-card">' +
+              '<label class="ed-row" style="font-size:12px;"><input type="checkbox" id="tPart"' + (t.particlesOn ? ' checked' : '') + '/> Ember Particles On</label>' +
+              '<div><div class="sl-head"><span>Particle Density</span><span id="vpCnt">' + t.particleCount + '</span></div><input type="range" id="tCnt" min="0" max="100" value="' + t.particleCount + '"/></div>' +
+              '<div><div class="sl-head"><span>Glow Intensity</span><span id="vpGlow">' + t.glow + '</span></div><input type="range" id="tGlow" min="0" max="1" step="0.05" value="' + t.glow + '"/></div>' +
+            '</div>';
+          body.querySelectorAll('[data-tp]').forEach(function (b) { b.onclick = function () { pushUndo(); Object.assign(t, { preset: b.dataset.tp }, PRESETS[b.dataset.tp]); saveState(); applyVars(); renderDrawer(); }; });
+          body.querySelectorAll('[data-tc]').forEach(function (i) { i.oninput = function () { t[i.dataset.tc] = i.value; saveState(); applyVars(); }; });
+          document.getElementById('tPart').onchange = function (e) { t.particlesOn = e.target.checked; saveState(); };
+          document.getElementById('tCnt').oninput = function (e) { t.particleCount = Number(e.target.value); document.getElementById('vpCnt').textContent = e.target.value; initSparks(); saveState(); };
+          document.getElementById('tGlow').oninput = function (e) { t.glow = Number(e.target.value); document.getElementById('vpGlow').textContent = e.target.value; applyVars(); saveState(); };
+        }
+
+        if (studioTab === 'sections') {
+          body.innerHTML = state.sectionOrder.map(function (id, idx) {
+            return '<div class="ed-card"><div class="ed-row" style="justify-content:space-between;">' +
+              '<strong style="font-size:12px;text-transform:uppercase;">' + id.replace('-', ' ') + '</strong>' +
+              '<div class="ed-row">' +
+                '<button type="button" data-vis="' + id + '" class="ed-btn">' + (state.visibility[id] ? 'Hide' : 'Show') + '</button>' +
+                '<button type="button" data-up="' + idx + '" class="ed-btn">&uarr;</button>' +
+                '<button type="button" data-dn="' + idx + '" class="ed-btn">&darr;</button>' +
+              '</div></div></div>';
+          }).join('');
+          body.querySelectorAll('[data-vis]').forEach(function (b) { b.onclick = function () { pushUndo(); state.visibility[b.dataset.vis] = !state.visibility[b.dataset.vis]; saveState(); renderAll(); renderDrawer(); }; });
+          body.querySelectorAll('[data-up]').forEach(function (b) { b.onclick = function () { var i = Number(b.dataset.up); if (i <= 0) return; pushUndo(); var tmp = state.sectionOrder[i - 1]; state.sectionOrder[i - 1] = state.sectionOrder[i]; state.sectionOrder[i] = tmp; saveState(); renderAll(); renderDrawer(); }; });
+          body.querySelectorAll('[data-dn]').forEach(function (b) { b.onclick = function () { var i = Number(b.dataset.dn); if (i >= state.sectionOrder.length - 1) return; pushUndo(); var tmp = state.sectionOrder[i + 1]; state.sectionOrder[i + 1] = state.sectionOrder[i]; state.sectionOrder[i] = tmp; saveState(); renderAll(); renderDrawer(); }; });
+        }
+
+        if (studioTab === 'content') {
+          body.innerHTML =
+            '<div class="ed-card"><div class="ed-row" style="justify-content:space-between;"><label class="ed-lbl">Stats</label><button type="button" id="addStat" class="ed-btn">+ Add</button></div>' +
+              state.stats.map(function (st, i) { return '<div class="ed-row"><input data-st="value" data-i="' + i + '" class="ed-inp" style="width:90px;" value="' + esc(st.value) + '"/><input data-st="label" data-i="' + i + '" class="ed-inp" value="' + esc(st.label) + '"/><button type="button" data-delst="' + i + '" class="ed-btn ed-danger">&times;</button></div>'; }).join('') +
+            '</div>' +
+            '<div class="ed-card"><div class="ed-row" style="justify-content:space-between;"><label class="ed-lbl">Trait Cards</label><button type="button" id="addTrait" class="ed-btn">+ Add</button></div>' +
+              state.traits.map(function (tr, i) { return '<div style="border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:8px;display:flex;flex-direction:column;gap:5px;"><div class="ed-row"><input data-tr="title" data-i="' + i + '" class="ed-inp" value="' + esc(tr.title) + '"/><button type="button" data-deltr="' + i + '" class="ed-btn ed-danger">&times;</button></div><input data-tr="quote" data-i="' + i + '" class="ed-inp" value="' + esc(tr.quote) + '"/></div>'; }).join('') +
+            '</div>' +
+            '<div class="ed-card"><label class="ed-lbl">Personality Bars</label>' +
+              state.personality.map(function (m, i) { return '<div><div class="ed-row"><input data-pm="label" data-i="' + i + '" class="ed-inp" value="' + esc(m.label) + '"/><input data-pm="pct" data-i="' + i + '" type="number" min="0" max="100" class="ed-inp" style="width:68px;" value="' + m.pct + '"/></div></div>'; }).join('') +
+            '</div>' +
+            '<div class="ed-card"><label class="ed-lbl">Footer Copyright</label><input id="edCopy" class="ed-inp" value="' + esc(state.meta.copyright) + '"/><label class="ed-lbl">Footer Credit</label><input id="edCred" class="ed-inp" value="' + esc(state.meta.credit) + '"/></div>';
+          document.getElementById('addStat').onclick = function () { pushUndo(); state.stats.push({ id: 's' + Date.now(), value: '100%', label: 'New Stat' }); saveState(); renderAll(); renderDrawer(); };
+          body.querySelectorAll('[data-st]').forEach(function (el) { el.oninput = function () { state.stats[el.dataset.i][el.dataset.st] = el.value; saveState(); renderAll(); }; });
+          body.querySelectorAll('[data-delst]').forEach(function (b) { b.onclick = function () { pushUndo(); state.stats.splice(Number(b.dataset.delst), 1); saveState(); renderAll(); renderDrawer(); }; });
+          document.getElementById('addTrait').onclick = function () { pushUndo(); state.traits.push({ id: 't' + Date.now(), title: 'New Quality', category: 'Mindset', quote: 'Short quote.', body: 'Reflection note.' }); saveState(); renderAll(); renderDrawer(); };
+          body.querySelectorAll('[data-tr]').forEach(function (el) { el.oninput = function () { state.traits[el.dataset.i][el.dataset.tr] = el.value; saveState(); renderAll(); }; });
+          body.querySelectorAll('[data-deltr]').forEach(function (b) { b.onclick = function () { pushUndo(); state.traits.splice(Number(b.dataset.deltr), 1); saveState(); renderAll(); renderDrawer(); }; });
+          body.querySelectorAll('[data-pm]').forEach(function (el) { el.oninput = function () { state.personality[el.dataset.i][el.dataset.pm] = el.dataset.pm === 'pct' ? Math.max(0, Math.min(100, Number(el.value))) : el.value; saveState(); renderAll(); }; });
+          document.getElementById('edCopy').oninput = function (e) { state.meta.copyright = e.target.value; saveState(); renderAll(); };
+          document.getElementById('edCred').oninput = function (e) { state.meta.credit = e.target.value; saveState(); renderAll(); };
+        }
+
+        if (studioTab === 'export') {
+          var dragOn = document.body.classList.contains('drag-resize');
+          body.innerHTML =
+            '<div class="ed-card">' +
+              '<button type="button" id="exTap" class="btn-ghost" style="width:100%;">Toggle Tap-to-Edit</button>' +
+              '<button type="button" id="exDrag" class="btn-ghost" style="width:100%;">' + (dragOn ? 'Stop Drag-to-Resize' : 'Enable Drag-to-Resize Handles') + '</button>' +
+            '</div>' +
+            '<div class="ed-card"><div class="ed-g2">' +
+              '<button type="button" id="exJson" class="ed-btn" style="padding:10px;">Export JSON</button>' +
+              '<label class="ed-btn" style="padding:10px;text-align:center;cursor:pointer;">Import JSON<input type="file" id="imJson" accept=".json" style="display:none;"/></label>' +
+            '</div></div>' +
+            '<div class="ed-card">' +
+              '<label class="ed-row" style="font-size:12px;"><input type="checkbox" id="keepEd" checked/> Keep editor in downloaded HTML</label>' +
+              '<button type="button" id="exHtml" class="btn-primary" style="width:100%;">Download Standalone HTML</button>' +
+            '</div>' +
+            '<button type="button" id="exReset" class="ed-btn ed-danger" style="width:100%;padding:10px;">' + (resetArmed ? 'Click Again to Confirm Reset' : 'Reset Default') + '</button>';
+          document.getElementById('exTap').onclick = function () { closeDrawer(); toggleTapEdit(true); };
+          document.getElementById('exDrag').onclick = function () { document.body.classList.toggle('drag-resize'); closeDrawer(); showToast(document.body.classList.contains('drag-resize') ? 'Drag ↘ portrait corners to resize' : 'Drag resize off'); };
+          document.getElementById('exJson').onclick = function () {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+            a.download = 'santhosh-portfolio-backup.json';
+            a.click();
+            showToast('JSON exported');
+          };
+          document.getElementById('imJson').onchange = function (e) {
+            var f = e.target.files[0]; if (!f) return;
+            var r = new FileReader();
+            r.onload = function (ev) {
+              try { pushUndo(); state = Object.assign(clone(DEFAULT_STATE), JSON.parse(ev.target.result)); saveState(); syncFonts(); renderAll(); showToast('JSON imported!'); }
+              catch (err) { showToast('Invalid JSON file'); }
+            };
+            r.readAsText(f);
+          };
+          document.getElementById('exHtml').onclick = function () { downloadHtml(document.getElementById('keepEd').checked); };
+          document.getElementById('exReset').onclick = function () {
+            if (!resetArmed) { resetArmed = true; renderDrawer(); return; }
+            resetArmed = false; safeDel(STORE_KEY); state = clone(DEFAULT_STATE); undoStack = []; redoStack = [];
+            syncFonts(); renderAll(); renderDrawer(); showToast('Reset to defaults');
+          };
+        }
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeModal(); closeDrawer(); }
+      });
+
+      // Lightweight 60fps Ember Sparks Canvas
+      var canvas = document.getElementById('emberCanvas');
+      var ctx = canvas.getContext('2d');
+      var sparks = [];
+      function sizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      window.addEventListener('resize', sizeCanvas);
+      function initSparks() {
+        var count = Math.max(0, Math.min(100, Number(state.theme.particleCount) || 0));
+        sparks = [];
+        for (var i = 0; i < count; i++) {
+          sparks.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2 + 0.7,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -(Math.random() * 0.55 + 0.16),
+            a: Math.random() * 0.6 + 0.2
+          });
+        }
+      }
+      function animateSparks() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (state.theme.particlesOn && sparks.length) {
+          var c1 = hexToRgb(state.theme.accent);
+          var c2 = hexToRgb(state.theme.accent2);
+          for (var i = 0; i < sparks.length; i++) {
+            var p = sparks[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -18) { p.y = canvas.height + 14; p.x = Math.random() * canvas.width; }
+            if (p.x < -18) p.x = canvas.width + 14;
+            if (p.x > canvas.width + 18) p.x = -14;
+            var rad = p.r * 3.1;
+            var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
+            g.addColorStop(0, 'rgba(' + c2 + ',' + p.a + ')');
+            g.addColorStop(1, 'rgba(' + c1 + ',0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        window.requestAnimationFrame(animateSparks);
+      }
+
+      // Immediate safe initialization
+      function boot() {
+        sizeCanvas();
+        syncFonts();
+        renderAll();
+        initSparks();
+        animateSparks();
+      }
+      if (document.readyState !== 'loading') boot();
+      else document.addEventListener('DOMContentLoaded', boot);
+    })();
+  </script>
+</body>
+</html>
